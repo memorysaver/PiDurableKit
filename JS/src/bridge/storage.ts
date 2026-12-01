@@ -66,7 +66,7 @@ class HostStorage implements Storage {
 		} finally {
 			seqs.forEach((seq, index) => receive(index, seq));
 		}
-		return refused === undefined ? { stored: seqs.length } : { stored: seqs.length, refused: refused.error };
+		return refused === undefined ? { kind: "stored", stored: seqs.length } : { kind: "refused", stored: seqs.length, refused: refused.error };
 	}
 	mintId() {
 		return this.#call("mintId", {}) as never;

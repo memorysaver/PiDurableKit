@@ -11,8 +11,7 @@ export type ParkCarrier = {
     readonly [BASE_PARKS]?: Set<ToolPark>;
 };
 /**
- * Why a park breaks its shape (spec suspendable §4.1), or `undefined`: exactly one of `sleep` and `wait`, no result
- * field, and, when `tool` is a wrapper's composite (§9), one its base returned in this run, whose api is `api`. Rules
+ * Why a park breaks its shape (spec suspendable §4.1), or `undefined`: kind `sleep` or `wait`, no result field, and, when `tool` is a wrapper's composite (§9), one its base returned in this run, whose api is `api`. Rules
  * on what it waits for are the commit's.
  */
 export declare function parkError(tool: ToolRegistration, park: ToolPark, api: ParkCarrier): string | undefined;

@@ -129,7 +129,7 @@ export function describeRegistry(snapshot: RegistrySnapshot) {
 			})),
 			sections: (extension.sections ?? []).map((section) => ({ key: section.key, tag: section.tag !== false })),
 			hooks: (extension.hooks ?? []).map((hook) => hook.task),
-			wraps: (extension.wraps ?? []).map((wrap) => ("tool" in wrap ? { tool: wrap.tool } : { section: wrap.section })),
+			wraps: (extension.wraps ?? []).map((wrap) => (wrap.kind === "tool" ? { tool: wrap.tool } : { section: wrap.section })),
 			tasks: (extension.tasks ?? []).map((task) => task.definition.name),
 		})),
 		tasks: snapshot.tasks().map((task) => ({ name: task.definition.name, version: task.definition.version })),

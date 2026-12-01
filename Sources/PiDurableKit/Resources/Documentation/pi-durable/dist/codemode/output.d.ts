@@ -10,9 +10,11 @@ import type { CodemodeResult } from "@earendil-works/pi-codemode/portable";
 type Item = TextContent | ImageContent;
 /** Writes a file of the result under a fixed name; its path, or why it could not be written. */
 export type OutputFile = (name: string, data: string | Uint8Array) => Promise<{
-    path: string;
+    readonly kind: "saved";
+    readonly path: string;
 } | {
-    error: string;
+    readonly kind: "failed";
+    readonly error: string;
 }>;
 /** The tool's output limits, which the Harness enforces by cutting without a spill file: results stay inside them. */
 type Limits = {

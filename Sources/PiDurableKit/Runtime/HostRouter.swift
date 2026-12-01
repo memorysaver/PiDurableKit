@@ -499,8 +499,9 @@ final class HostRouter: Sendable {
         let answer = try (arguments["answer"] ?? [:]).decode(as: AssistantMessage.self)
         for case .onYield(let handler) in try hooks(arguments) {
             if let content = try await handler(answer, try hookContext(arguments)) {
-                if content.count == 1, let text = content[0].text { return ["continue": .string(text)] }
-                return ["continue": try JSONValue(encoding: content)]
+                // pi-durable 1.6.1 tags onYield results: `{ kind: "continue", continue }`.
+                if content.count == 1, let text = content[0].text { return ["kind": "continue", "continue": .string(text)] }
+                return ["kind": "continue", "continue": try JSONValue(encoding: content)]
             }
         }
         return nil
@@ -539,8 +540,9 @@ final class HostRouter: Sendable {
         let request = try (arguments["compaction"] ?? [:]).decode(as: CompactionRequest.self)
         for case .beforeCompact(let handler) in try hooks(arguments) {
             switch try await handler(request, try hookContext(arguments)) {
-            case .decline?: return ["decline": true]
-            case .summary(let text)?: return ["summary": .string(text)]
+            // pi-durable 1.6.1 tags beforeCompact results: `{ kind: "decline" }` or `{ kind: "summary", summary }`.
+            case .decline?: return ["kind": "decline"]
+            case .summary(let text)?: return ["kind": "summary", "summary": .string(text)]
             case nil: continue
             }
         }

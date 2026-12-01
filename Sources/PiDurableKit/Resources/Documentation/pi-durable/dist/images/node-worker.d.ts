@@ -8,9 +8,11 @@ export type PrepareRequest = {
 };
 /** The reply to a request: its result, or why it failed. */
 export type PrepareReply = {
+    readonly kind: "prepared";
     readonly id: number;
     readonly result: PreparedImage | undefined;
 } | {
+    readonly kind: "failed";
     readonly id: number;
     readonly error: string;
 };

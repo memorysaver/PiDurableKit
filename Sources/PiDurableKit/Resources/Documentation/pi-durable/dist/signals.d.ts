@@ -28,9 +28,10 @@ export type SignalDefinition<S extends object> = {
 };
 /** A key's state: the value delivered under it, or expired because its sleep's deadline came first. */
 export type SignalState<T> = {
+    readonly kind: "value";
     readonly value: T;
 } | {
-    readonly expired: true;
+    readonly kind: "expired";
 };
 /**
  * What a delivery did: `delivered` (durably accepted, not necessarily consumed), `duplicate` (the key holds a value),

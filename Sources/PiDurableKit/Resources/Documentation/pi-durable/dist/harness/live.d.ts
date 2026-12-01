@@ -247,6 +247,16 @@ export declare function failCompactionStatus(live: Draft<LiveState>, taskId: Tas
  * the commit that creates its task, task IDs ascend in commit order, and removal keeps the order.
  */
 export declare function toolSlot(live: Draft<LiveState>, taskId: TaskId): Draft<ToolSlot | NestedToolSlot> | undefined;
+/** A tool task's slot in `pi.live`, told apart by whose call it is: a model-issued call's, or a nested call's. */
+export type FoundSlot = {
+    readonly kind: "model";
+    readonly slot: Draft<ToolSlot>;
+} | {
+    readonly kind: "nested";
+    readonly slot: Draft<NestedToolSlot>;
+};
+/** The slot of tool task `taskId` with whose call it is, if `pi.live` still lists it (see `toolSlot`). */
+export declare function findSlot(live: Draft<LiveState>, taskId: TaskId): FoundSlot | undefined;
 /**
  * Mark a slot done and clear its running output; the caller sets a model-issued call's result `entry`, or a nested
  * call's `summary`. Neither is set when the task faulted or was orphaned.

@@ -22,7 +22,7 @@ export function signalToken(spec: Args): SignalToken<unknown> {
 /** A key's state for Swift: `{ value }`, `{ expired: true }`, or null while nothing came. */
 export function describeSignalState(state: SignalState<unknown> | undefined): Args | null {
 	if (state === undefined) return null;
-	return "expired" in state ? { expired: true } : { value: state.value ?? null };
+	return state.kind === "expired" ? { expired: true } : { value: state.value ?? null };
 }
 
 /** The signal reader of a scope (`HookApi`, `ToolExecutionApi`, `TaskRuntime`). */

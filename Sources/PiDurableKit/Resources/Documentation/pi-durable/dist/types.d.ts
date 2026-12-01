@@ -1147,10 +1147,17 @@ export interface Session extends DocumentObserver {
     snapshotAsOf<T extends JsonObject>(token: RewindableConversationDocToken<T>, conversationId: ConversationId, at: EntryId, context: Context): Promise<Readonly<T> | undefined>;
     snapshotAsOf<T extends JsonObject, I extends JsonValue>(token: RewindableConversationDocFamilyToken<T, I>, conversationId: ConversationId, key: string, at: EntryId, context: Context): Promise<Readonly<T> | undefined>;
 }
-/** What `Storage.commit()` stored: the number of durable batches, and why the next one was refused, if one was. */
+/**
+ * What `Storage.commit()` stored: the number of durable batches (`stored`: every one), and, when one was refused
+ * (`refused`), why.
+ */
 export type CommitResult = {
+    readonly kind: "stored";
     readonly stored: number;
-    readonly refused?: unknown;
+} | {
+    readonly kind: "refused";
+    readonly stored: number;
+    readonly refused: unknown;
 };
 /**
  * Atomic persistence boundary for Session records.

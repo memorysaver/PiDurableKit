@@ -16,7 +16,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ================================================================================
 
-@earendil-works/chord@1.6.0 (MIT)
+@earendil-works/chord@1.7.0 (MIT)
 
 MIT License
 
@@ -42,7 +42,7 @@ SOFTWARE.
 
 ================================================================================
 
-@earendil-works/pi-ai@1.6.0 (MIT)
+@earendil-works/pi-ai@1.7.0 (MIT)
 
 MIT License
 
@@ -68,7 +68,7 @@ SOFTWARE.
 
 ================================================================================
 
-@earendil-works/pi-codemode@1.6.0 (MIT)
+@earendil-works/pi-codemode@1.7.0 (MIT)
 
 MIT License
 
@@ -94,7 +94,7 @@ SOFTWARE.
 
 ================================================================================
 
-@earendil-works/pi-durable@1.6.0 (MIT)
+@earendil-works/pi-durable@1.7.0 (MIT)
 
 MIT License
 
@@ -120,7 +120,7 @@ SOFTWARE.
 
 ================================================================================
 
-@earendil-works/pi-schema@1.6.0 (MIT)
+@earendil-works/pi-schema@1.7.0 (MIT)
 
 MIT License
 
@@ -146,7 +146,7 @@ SOFTWARE.
 
 ================================================================================
 
-@earendil-works/pi-telemetry@1.6.0 (MIT)
+@earendil-works/pi-telemetry@1.7.0 (MIT)
 
 MIT License
 
@@ -172,7 +172,7 @@ SOFTWARE.
 
 ================================================================================
 
-@google/genai@2.32.0 (Apache-2.0)
+@google/genai@3.6.1 (Apache-2.0)
 https://github.com/googleapis/js-genai#readme
 
 Apache License
