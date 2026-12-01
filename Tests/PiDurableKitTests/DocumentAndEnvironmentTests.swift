@@ -228,14 +228,14 @@ struct FileNote: Codable, Sendable, Equatable {
         #expect(levels("gpt-4o") == [.off])
         #expect(levels("gpt-5") == [.minimal, .low, .medium, .high])
         #expect(levels("gpt-5.2") == [.off, .low, .medium, .high, .xhigh])
-        #expect(levels("o1") == [.low, .medium, .high])
+        #expect(levels("o3") == [.low, .medium, .high])
         #expect(levels("claude-fable-5") == [.minimal, .low, .medium, .high, .xhigh, .max])
         #expect(levels("claude-haiku-4-5") == [.off, .minimal, .low, .medium, .high])
 
         // Unsupported levels go up to the nearest supported one, or failing that down.
-        let o1 = try #require(catalog.first { $0.modelId == "o1" })
-        #expect(o1.clampThinkingLevel(.off) == .low)
-        #expect(o1.clampThinkingLevel(.medium) == .medium)
-        #expect(o1.clampThinkingLevel(.max) == .high)
+        let o3 = try #require(catalog.first { $0.modelId == "o3" })
+        #expect(o3.clampThinkingLevel(.off) == .low)
+        #expect(o3.clampThinkingLevel(.medium) == .medium)
+        #expect(o3.clampThinkingLevel(.max) == .high)
     }
 }
