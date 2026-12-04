@@ -32,6 +32,7 @@ export declare class NodeExecutionEnv implements ExecutionEnv {
     appendFile(path: string, content: string | Uint8Array, context: Context): Promise<Result<void, FileError>>;
     truncateFile(path: string, size: number, context: Context): Promise<Result<void, FileError>>;
     flushFile(path: string, context: Context): Promise<Result<void, FileError>>;
+    flushDir(path: string, context: Context): Promise<Result<void, FileError>>;
     renameFile(sourcePath: string, destinationPath: string, context: Context): Promise<Result<void, FileError>>;
     fileInfo(path: string, context: Context): Promise<Result<FileInfo, FileError>>;
     listDir(path: string, context: Context): Promise<Result<FileInfo[], FileError>>;

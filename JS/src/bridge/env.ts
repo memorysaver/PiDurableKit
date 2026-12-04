@@ -57,6 +57,8 @@ export interface EnvBackend {
 	write(path: string, content: string | Uint8Array, append: boolean): Promise<void>;
 	truncate(path: string, size: number): Promise<void>;
 	sync(path: string): Promise<void>;
+	/** Flushes a directory's list of names, so a file created or renamed in it survives a power loss. */
+	syncDir(path: string): Promise<void>;
 	rename(source: string, destination: string): Promise<void>;
 	list(path: string): Promise<NativeInfo[]>;
 	mkdir(path: string, recursive: boolean): Promise<void>;
@@ -266,6 +268,14 @@ export class BackendEnv implements ExecutionEnv {
 
 	async flushFile(path: string, context: Context): Promise<Result<void, FileError>> {
 		return this.#run(path, context, (absolute) => this.backend.sync(absolute));
+	}
+
+	async flushDir(path: string, context: Context): Promise<Result<void, FileError>> {
+		return this.#run(path, context, async (absolute) => {
+			const info = await this.backend.stat(absolute, true);
+			if (info.kind !== "directory") throw Object.assign(new Error(`${absolute}: not a directory`), { code: "not_directory" });
+			await this.backend.syncDir(absolute);
+		});
 	}
 
 	async renameFile(sourcePath: string, destinationPath: string, context: Context): Promise<Result<void, FileError>> {
@@ -707,6 +717,9 @@ export class NativeBackend implements EnvBackend {
 	sync(path: string): Promise<void> {
 		return this.#native(() => native.fsSync(this.#real(path)));
 	}
+	syncDir(path: string): Promise<void> {
+		return this.#native(() => native.fsSyncDir(this.#real(path)));
+	}
 	rename(source: string, destination: string): Promise<void> {
 		return this.#native(() => native.fsRename(this.#real(source), this.#real(destination)));
 	}
@@ -806,6 +819,9 @@ export class HostBackend implements EnvBackend {
 	}
 	sync(path: string): Promise<void> {
 		return this.#call("sync", { path });
+	}
+	syncDir(path: string): Promise<void> {
+		return this.#call("syncDir", { path });
 	}
 	rename(source: string, destination: string): Promise<void> {
 		return this.#call("rename", { path: source, destination });

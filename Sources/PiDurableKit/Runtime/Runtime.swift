@@ -573,6 +573,10 @@ actor Engine {
             fileOperation({ try FileOperations.sync(path) }, fallback: ())
         } as @convention(block) (String) -> Void)
 
+        define("fsSyncDir", { (path: String) in
+            fileOperation({ try FileOperations.syncDirectory(path) }, fallback: ())
+        } as @convention(block) (String) -> Void)
+
         define("fsRename", { (source: String, destination: String) in
             fileOperation({ try FileOperations.rename(source, destination) }, fallback: ())
         } as @convention(block) (String, String) -> Void)

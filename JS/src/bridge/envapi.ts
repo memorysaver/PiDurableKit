@@ -88,6 +88,7 @@ register({
 	"env.append": (args, context) => unwrap(envOf(args).appendFile(args.path, content(args), context)),
 	"env.truncate": (args, context) => unwrap(envOf(args).truncateFile(args.path, args.size, context)),
 	"env.flush": (args, context) => unwrap(envOf(args).flushFile(args.path, context)),
+	"env.flushDir": (args, context) => unwrap(envOf(args).flushDir(args.path, context)),
 	"env.rename": (args, context) => unwrap(envOf(args).renameFile(args.path, args.destination, context)),
 	"env.createDir": (args, context) => unwrap(envOf(args).createDir(args.path, { recursive: args.recursive === true }, context)),
 	"env.remove": (args, context) =>

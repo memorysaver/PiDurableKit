@@ -783,6 +783,7 @@ final class HostRouter: Sendable {
             }
             try await environment.truncateFile(at: path, size: size)
         case "sync": try await environment.flushFile(at: path)
+        case "syncDir": try await environment.flushDirectory(at: path)
         case "rename": try await environment.moveItem(at: path, to: arguments["destination"]?.stringValue ?? "")
         case "list": return try JSONValue(encoding: try await environment.contentsOfDirectory(at: path))
         case "mkdir": try await environment.createDirectory(at: path, recursive: arguments["recursive"]?.boolValue ?? false)

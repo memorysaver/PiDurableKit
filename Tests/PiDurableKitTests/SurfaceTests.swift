@@ -496,6 +496,33 @@ import Testing
         try await session.close()
     }
 
+    @Test func jsonlStorageWithFsyncFlushesDirectories() async throws {
+        let filesystem = MemoryFileSystem()
+        let session = try await Session.open(.jsonl(in: filesystem, directory: "/store", fsync: true))
+        try await session.update(Document("test.notes", scope: .session, initial: FileNote())) { $0.text = "durable" }
+        try await session.close()
+        // pi-durable 1.8 flushes the directory that holds main.jsonl, so its name survives a power loss.
+        #expect(await filesystem.flushedDirectories.contains("/store"))
+    }
+
+    @Test func flushingDirectories() async throws {
+        let directory = temporaryDirectory()
+        let harness = try await Harness.open(models: Models(builtinProviders: false), environment: .directory(directory))
+        let root = try await harness.root()
+        let env = try #require(try await harness.environment(for: root.id))
+        try await env.createDirectory("/drafts")
+        try await env.write("hi", to: "/drafts/new.md")
+        try await env.flushDirectory("/drafts")
+        try await env.flushDirectory("/")
+        await #expect {
+            try await env.flushDirectory("/drafts/new.md")
+        } throws: { error in
+            if case PiDurableError.file(let code, _, _) = error { return code == "not_directory" }
+            return false
+        }
+        try await harness.close()
+    }
+
     @Test func environmentConformanceWithoutAShell() async throws {
         let results = try await Runtime.shared.runEnvironmentConformance(symlinks: false) { .custom(MemoryFileSystem()) }
         #expect(results.count > 10)

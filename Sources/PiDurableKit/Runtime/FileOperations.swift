@@ -166,6 +166,14 @@ enum FileOperations {
         guard fsync(descriptor) == 0 else { throw FileOperationError.posix(path) }
     }
 
+    /// Flushes a directory's list of names, so a file created or renamed in it survives a power loss.
+    static func syncDirectory(_ path: String) throws {
+        let descriptor = Darwin.open(path, O_RDONLY | O_DIRECTORY)
+        guard descriptor >= 0 else { throw FileOperationError.posix(path) }
+        defer { Darwin.close(descriptor) }
+        guard fsync(descriptor) == 0 else { throw FileOperationError.posix(path) }
+    }
+
     static func rename(_ source: String, _ destination: String) throws {
         guard Darwin.rename(source, destination) == 0 else { throw FileOperationError.posix(source) }
     }

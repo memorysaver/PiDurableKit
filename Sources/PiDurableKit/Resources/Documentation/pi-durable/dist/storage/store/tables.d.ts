@@ -25,7 +25,8 @@ export declare const EntryHeads: import("@earendil-works/chord").TableDefinition
     id: import("@earendil-works/chord").IntegerSchema;
     conversation_id: import("@earendil-works/chord").IntegerSchema;
 }, readonly ["id"], 1>;
-export declare const Tasks: import("@earendil-works/chord").TableDefinition<{
+/** Version 1 of `tasks`, which kept `kind` as its JSON string literal. */
+export declare const TasksV1: import("@earendil-works/chord").TableDefinition<{
     id: import("@earendil-works/chord").IntegerSchema;
     conversation_id: import("@earendil-works/chord").IntegerSchema;
     kind: import("@earendil-works/chord").StringSchema;
@@ -34,15 +35,32 @@ export declare const Tasks: import("@earendil-works/chord").TableDefinition<{
     background: import("@earendil-works/chord").IntegerSchema;
     record: import("@earendil-works/chord").JsonColumnSchema<unknown>;
 }, readonly ["id"], 1>;
-export declare const Submissions: import("@earendil-works/chord").TableDefinition<{
+/** Version 2: `kind` as plain text. */
+export declare const Tasks: import("@earendil-works/chord").TableDefinition<{
+    id: import("@earendil-works/chord").IntegerSchema;
+    conversation_id: import("@earendil-works/chord").IntegerSchema;
+    kind: import("@earendil-works/chord").StringSchema;
+    status: import("@earendil-works/chord").StringSchema;
+    abort_requested: import("@earendil-works/chord").IntegerSchema;
+    background: import("@earendil-works/chord").IntegerSchema;
+    record: import("@earendil-works/chord").JsonColumnSchema<unknown>;
+}, readonly ["id"], 2>;
+/** Version 1 of `submissions`, which kept `request_id` as its JSON string literal. */
+export declare const SubmissionsV1: import("@earendil-works/chord").TableDefinition<{
     id: import("@earendil-works/chord").IntegerSchema;
     conversation_id: import("@earendil-works/chord").IntegerSchema;
     request_id: import("@earendil-works/chord").StringSchema;
     status: import("@earendil-works/chord").StringSchema;
     record: import("@earendil-works/chord").JsonColumnSchema<unknown>;
 }, readonly ["id"], 1>;
-/** Durable's JSON encoding of an indexed string: lossless whatever the string (lone surrogates, NUL). */
-export declare const encodeIndexed: (value: string) => string;
+/** Version 2: `request_id` as plain text (`""` for none, as in version 1). */
+export declare const Submissions: import("@earendil-works/chord").TableDefinition<{
+    id: import("@earendil-works/chord").IntegerSchema;
+    conversation_id: import("@earendil-works/chord").IntegerSchema;
+    request_id: import("@earendil-works/chord").StringSchema;
+    status: import("@earendil-works/chord").StringSchema;
+    record: import("@earendil-works/chord").JsonColumnSchema<unknown>;
+}, readonly ["id"], 2>;
 /** The row of a conversation record. */
 export declare function conversationRow(value: ConversationRecord): object;
 /** The row of an entry record; `commit_seq` is stamped by the step. */

@@ -1,6 +1,6 @@
 import type { Context } from "@earendil-works/chord/context";
 import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteDatabase } from "@earendil-works/chord/sqlite";
+import { type SqliteDatabase } from "@earendil-works/chord/sqlite";
 import type { CommitResult, ConversationId, ConversationQuery, ConversationRecord, Cursor, DocumentAddress, DocumentId, DocumentPoint, DocumentQuery, DocumentRecord, EntryId, EntryQuery, EntryRecord, Id, Page, Seq, Storage, StorageWrite, StoredDocument, SubmissionId, SubmissionQuery, SubmissionRecord, TaskId, TaskQuery, TaskRecord } from "../../types.ts";
 type StoredTask = TaskRecord<JsonValue, JsonValue, JsonValue>;
 export type SqliteStorageOptions = {

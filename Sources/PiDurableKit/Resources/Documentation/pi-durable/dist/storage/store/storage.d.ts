@@ -18,8 +18,9 @@ export declare class StoreStorage implements Storage {
     private constructor();
     /**
      * Opens Durable's storage in `store` under `owner` (a lowercase `[a-z0-9@/._~-]` name): claims its tables and its
-     * document namespaces (a second claim is refused `invalid/args`), creates or migrates its tables, and raises the
-     * store's allocator above every id it holds (one index read). A failure releases what it claimed.
+     * document namespaces (a second claim is refused `invalid/args`), creates or migrates its tables, rewrites the
+     * document addresses older versions laid out differently (`applyStoreMigrations`), and raises the store's allocator
+     * above every id it holds (one index read). A failure releases what it claimed.
      */
     static open(store: Store, owner: string, context: Context): Promise<StoreStorage>;
     /**

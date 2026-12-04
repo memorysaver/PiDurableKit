@@ -363,6 +363,9 @@ public final class ExecutionEnv: Sendable {
     /// Truncates or extends a file to exactly `size` bytes.
     public func truncate(_ path: String, size: Int) async throws { try await perform("env.truncate", ["path": path, "size": size]) }
     public func flush(_ path: String) async throws { try await perform("env.flush", ["path": path]) }
+    /// Flushes a directory's list of names to disk, so a file just created or renamed in it survives a power loss.
+    /// Fails with `not_directory` for a path that is no directory.
+    public func flushDirectory(_ path: String) async throws { try await perform("env.flushDir", ["path": path]) }
     public func move(_ path: String, to destination: String) async throws {
         try await perform("env.rename", ["path": path, "destination": destination])
     }
@@ -560,6 +563,9 @@ public protocol CustomExecutionEnvironment: Sendable {
     func truncateFile(at path: String, size: Int) async throws
     /// Default: does nothing.
     func flushFile(at path: String) async throws
+    /// Flushes the directory's list of names, so a file created or renamed in it survives a power loss. Called only
+    /// for a directory. Default: does nothing.
+    func flushDirectory(at path: String) async throws
     func moveItem(at path: String, to destination: String) async throws
     func contentsOfDirectory(at path: String) async throws -> [FileInfo]
     func createDirectory(at path: String, recursive: Bool) async throws
@@ -588,6 +594,7 @@ extension CustomExecutionEnvironment {
     }
 
     public func flushFile(at path: String) async throws {}
+    public func flushDirectory(at path: String) async throws {}
     public func canonicalPath(_ path: String) async throws -> String { path }
 
     public func run(_ command: ShellCommand, output: @escaping @Sendable (String, StandardStream) -> Void) async throws -> Int {

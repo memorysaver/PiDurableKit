@@ -59,10 +59,14 @@ export declare class ConversationViews {
     watch(id: ConversationId, context: Context, window?: ConversationWindow): Promise<WatchHandle<ConversationView>>;
     /**
      * Register an observer created from its window's first revision, atomically on the Session line: it sees every later
-     * publication and nothing earlier. `release` drops it, and the mount with its last observer.
+     * publication and nothing earlier. `release` drops it, and the mount with its last observer. Resolves with the
+     * observer, its release as `detach`, and that first revision, which the mount stops keeping at the next one. The
+     * mount is looked up after the window's read: one its last observer let go of meanwhile missed the publications
+     * since, so it is hydrated again rather than put back stale. An absent conversation is rejected before the read.
      */
     attach<O extends ViewObserver>(id: ConversationId, window: ConversationWindow | undefined, create: (value: ConversationView, release: () => void) => O, context: Context): Promise<{
         observer: O;
         detach: () => void;
+        value: ConversationView;
     }>;
 }

@@ -55,6 +55,7 @@ export interface NativeHost {
 	fsWrite(path: string, content: string | Uint8Array, append: boolean): void;
 	fsTruncate(path: string, size: number): void;
 	fsSync(path: string): void;
+	fsSyncDir(path: string): void;
 	fsRename(from: string, to: string): void;
 	fsList(path: string): string;
 	fsMkdir(path: string, recursive: boolean): void;

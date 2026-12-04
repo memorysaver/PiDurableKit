@@ -10,6 +10,8 @@ actor MemoryFileSystem: CustomExecutionEnvironment {
 
     nonisolated let id: String
     private var nodes: [String: Node] = ["/": .directory(Date())]
+    /// The directories flushed, in order.
+    private(set) var flushedDirectories: [String] = []
 
     init(id: String = "memory:\(UUID().uuidString)") {
         self.id = id
@@ -96,6 +98,10 @@ actor MemoryFileSystem: CustomExecutionEnvironment {
         }
         for child in children { nodes[child] = nil }
         nodes[path] = nil
+    }
+
+    func flushDirectory(at path: String) async throws {
+        flushedDirectories.append(path)
     }
 
     func files() -> [String: String] {

@@ -10,8 +10,6 @@ export type ScopeColumns = {
 export declare const parseJson: <T>(value: string) => T;
 /** Encodes a value as a stored JSON column. */
 export declare const encodeJson: (value: unknown) => string;
-/** Encodes an indexed string column. Some SQLite bindings replace lone UTF-16 surrogates; JSON keeps it lossless. */
-export declare const encodeIndexedString: (value: string) => string;
 /** A document scope's columns. */
 export declare const scopeColumns: (scope: DocumentRecord["scope"]) => ScopeColumns;
 /** A document address's columns, as `documents` stores and indexes them. */

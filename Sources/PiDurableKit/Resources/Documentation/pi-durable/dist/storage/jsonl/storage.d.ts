@@ -32,6 +32,12 @@ export declare class JsonlStorage implements Storage {
     private readonly memory;
     private readonly currentOnlyDocuments;
     private readonly liveTaskSidecars;
+    /**
+     * The sidecar files whose names are on disk with `fsync`: listed at open, or created by a commit that flushed the
+     * directory. A file a reclamation renamed or removed leaves it, so the next commit that appends to it flushes the
+     * directory before its marker.
+     */
+    private readonly durableSidecars;
     private closed;
     /** Bytes of `main.jsonl` recovery read (`mainChanged()`). */
     private mainSize;
